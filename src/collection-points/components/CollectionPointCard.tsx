@@ -3,6 +3,7 @@ import {
   Button,
   Card,
   CardContent,
+  CardMedia,
   Chip,
   Stack,
   Typography,
@@ -10,6 +11,7 @@ import {
 import { Link } from 'react-router-dom'
 
 import type { CollectionPoint } from '@/collection-points/types/collectionPoint'
+import { env } from '@/shared/config/env'
 
 interface CollectionPointCardProps {
   collectionPoint: CollectionPoint
@@ -18,8 +20,18 @@ interface CollectionPointCardProps {
 export function CollectionPointCard({
   collectionPoint,
 }: CollectionPointCardProps) {
+  const imageUrl = collectionPoint.principal_image
+    ? `${env.bucketUrl}/640x360?text=${collectionPoint.principal_image}`
+    : `${env.bucketUrl}/640x360?text=Sem+Imagem`
+
   return (
     <Card sx={{ height: '100%' }}>
+      <CardMedia
+        alt={collectionPoint.name}
+        component="img"
+        height="220"
+        image={imageUrl}
+      />
       <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
         <Stack direction="row" justifyContent="space-between" spacing={2}>
           <Chip
