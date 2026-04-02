@@ -12,10 +12,14 @@ import { CollectionPointCard } from '@/collection-points/components/CollectionPo
 import { CollectionPointFilters } from '@/collection-points/components/CollectionPointFilters'
 import { useCollectionPointsQuery } from '@/collection-points/hooks/useCollectionPointsQuery'
 import { EmptyState } from '@/shared/components/EmptyState'
+import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue'
 
 export function HomePage() {
   const [search, setSearch] = useState('')
-  const collectionPointsQuery = useCollectionPointsQuery({ search })
+  const debouncedSearch = useDebouncedValue(search, 900)
+  const collectionPointsQuery = useCollectionPointsQuery({
+    search: debouncedSearch,
+  })
 
   return (
     <Stack spacing={4}>
