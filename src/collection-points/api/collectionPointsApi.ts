@@ -1,5 +1,6 @@
 import type {
   CollectionPoint,
+  CollectionPointDetailsResponse,
   CollectionPointFilters,
   CreateCollectionPointPayload,
 } from '@/collection-points/types/collectionPoint'
@@ -20,11 +21,11 @@ export async function getCollectionPoints(
 }
 
 export async function getCollectionPointById(collectionPointId: string) {
-  const { data } = await httpClient.get<CollectionPoint>(
+  const { data } = await httpClient.get<CollectionPointDetailsResponse>(
     `/collection-points/${collectionPointId}`,
   )
 
-  return data
+  return data.data
 }
 
 export async function createCollectionPoint(
