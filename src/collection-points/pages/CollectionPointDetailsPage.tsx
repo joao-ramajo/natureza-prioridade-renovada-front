@@ -2,9 +2,11 @@ import CalendarTodayRoundedIcon from '@mui/icons-material/CalendarTodayRounded'
 import CategoryRoundedIcon from '@mui/icons-material/CategoryRounded'
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded'
+import MapRoundedIcon from '@mui/icons-material/MapRounded'
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded'
 import {
   Box,
+  Button,
   ButtonBase,
   Chip,
   CircularProgress,
@@ -60,6 +62,10 @@ export function CollectionPointDetailsPage() {
   const createdAt = new Intl.DateTimeFormat('pt-BR', {
     dateStyle: 'long',
   }).format(new Date(collectionPoint.created_at))
+  const googleMapsUrl =
+    collectionPoint.lat !== null && collectionPoint.lng !== null
+      ? `https://www.google.com/maps?q=${collectionPoint.lat},${collectionPoint.lng}`
+      : null
 
   return (
     <Stack spacing={3}>
@@ -169,6 +175,18 @@ export function CollectionPointDetailsPage() {
                     <Typography color="text.secondary">
                       {collectionPoint.city}, {collectionPoint.state}
                     </Typography>
+                    {googleMapsUrl ? (
+                      <Button
+                        href={googleMapsUrl}
+                        rel="noreferrer"
+                        startIcon={<MapRoundedIcon />}
+                        sx={{ mt: 1 }}
+                        target="_blank"
+                        variant="text"
+                      >
+                        Abrir no Google Maps
+                      </Button>
+                    ) : null}
                   </Box>
                 </Stack>
 
