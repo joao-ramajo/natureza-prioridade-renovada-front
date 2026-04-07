@@ -88,14 +88,21 @@ export function HomePage() {
 
   return (
     <Stack spacing={4}>
-      <Stack maxWidth={720} spacing={2}>
+      <Stack maxWidth={720} spacing={{ xs: 1.5, sm: 2 }}>
         <Typography color="primary" fontWeight={700}>
           MVP NPR
         </Typography>
-        <Typography variant="h1">
+        <Typography
+          sx={{ fontSize: { md: '2.75rem', sm: '2.2rem', xs: '1.9rem' } }}
+          variant="h1"
+        >
           Encontre pontos de coleta com uma base pronta para evoluir.
         </Typography>
-        <Typography color="text.secondary" variant="h6">
+        <Typography
+          color="text.secondary"
+          sx={{ fontSize: { xs: '1rem', sm: '1.1rem' } }}
+          variant="h6"
+        >
           O projeto ja nasce organizado por contexto, com router, tema, TanStack
           Query e estrutura inicial para consumo da API NPR.
         </Typography>
@@ -126,7 +133,7 @@ export function HomePage() {
       {!collectionPointsQuery.isLoading &&
       !collectionPointsQuery.isError &&
       filteredCollectionPoints.length ? (
-        <Grid container spacing={3}>
+        <Grid container spacing={{ xs: 2, sm: 3 }}>
           {filteredCollectionPoints.map((collectionPoint) => (
             <Grid key={collectionPoint.id} size={{ md: 4, xs: 12 }}>
               <CollectionPointCard collectionPoint={collectionPoint} />

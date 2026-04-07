@@ -58,7 +58,8 @@ export function LoginPage() {
           'radial-gradient(circle at top, rgba(37,109,90,0.2), transparent 28%), #F6F4EC',
         display: 'grid',
         minHeight: '100vh',
-        px: 2,
+        px: { xs: 1.5, sm: 2 },
+        py: { xs: 2, sm: 3 },
       }}
     >
       <Paper
@@ -69,7 +70,7 @@ export function LoginPage() {
           border: '1px solid rgba(22,68,54,0.08)',
           justifySelf: 'center',
           maxWidth: 460,
-          p: { md: 5, xs: 3 },
+          p: { md: 5, xs: 2.5 },
           width: '100%',
         }}
       >
@@ -85,7 +86,12 @@ export function LoginPage() {
               <Typography fontWeight={800}>Acesso ao NPR</Typography>
             </Stack>
 
-            <Typography variant="h4">Entrar na plataforma</Typography>
+            <Typography
+              sx={{ fontSize: { sm: '2.125rem', xs: '1.75rem' } }}
+              variant="h4"
+            >
+              Entrar na plataforma
+            </Typography>
             <Typography color="text.secondary">
               Use seu email e senha para obter a sessao com bearer token.
             </Typography>
@@ -115,6 +121,7 @@ export function LoginPage() {
 
           <Button
             disabled={loginMutation.isPending}
+            fullWidth
             size="large"
             type="submit"
             variant="contained"

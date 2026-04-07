@@ -83,7 +83,7 @@ export function CollectionPointDetailsPage() {
       >
         <Paper
           sx={{
-            minHeight: { md: 360, xs: 260 },
+            minHeight: { md: 360, xs: 240 },
             overflow: 'hidden',
             position: 'relative',
           }}
@@ -113,14 +113,15 @@ export function CollectionPointDetailsPage() {
             spacing={2}
             sx={{
               color: '#FFFDF8',
-              minHeight: { md: 360, xs: 260 },
-              p: { md: 5, xs: 3 },
+              minHeight: { md: 360, xs: 240 },
+              p: { md: 5, xs: 2.25 },
               position: 'relative',
             }}
           >
-            <Stack direction="row" spacing={1}>
+            <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
               <Chip
                 label={collectionPoint.category}
+                size="small"
                 sx={{
                   backgroundColor: 'rgba(162, 226, 189, 0.88)',
                   color: '#103227',
@@ -129,6 +130,7 @@ export function CollectionPointDetailsPage() {
               />
               <Chip
                 label={getCollectionPointStatusLabel(collectionPoint.status)}
+                size="small"
                 sx={{
                   backgroundColor: 'rgba(255,253,248,0.12)',
                   color: 'inherit',
@@ -137,28 +139,38 @@ export function CollectionPointDetailsPage() {
             </Stack>
 
             <Stack spacing={1.25}>
-              <Typography sx={{ maxWidth: 760 }} variant="h2">
+              <Typography
+                sx={{
+                  fontSize: { md: '3.75rem', sm: '2.7rem', xs: '2rem' },
+                  maxWidth: 760,
+                }}
+                variant="h2"
+              >
                 {collectionPoint.name}
               </Typography>
-              <Stack alignItems="center" direction="row" spacing={1}>
+              <Stack alignItems="flex-start" direction="row" spacing={1}>
                 <LocationOnRoundedIcon fontSize="small" />
-                <Typography>
+                <Typography sx={{ lineHeight: 1.35 }}>
                   {collectionPoint.address} • {collectionPoint.city},{' '}
                   {collectionPoint.state}
                 </Typography>
               </Stack>
             </Stack>
 
-            <Typography fontWeight={600} variant="body2">
+            <Typography
+              fontWeight={600}
+              sx={{ fontSize: { xs: '0.8rem', sm: '0.875rem' } }}
+              variant="body2"
+            >
               Clique no banner para ampliar a imagem
             </Typography>
           </Stack>
         </Paper>
       </ButtonBase>
 
-      <Grid container spacing={3}>
+      <Grid container spacing={{ xs: 2, sm: 3 }}>
         <Grid size={{ md: 8, xs: 12 }}>
-          <Paper sx={{ height: '100%', p: { md: 4, xs: 3 } }}>
+          <Paper sx={{ height: '100%', p: { md: 4, xs: 2.25 } }}>
             <Stack spacing={2.5}>
               <Typography variant="h4">Informações do ponto</Typography>
               <Typography color="text.secondary">
@@ -218,7 +230,7 @@ export function CollectionPointDetailsPage() {
         </Grid>
 
         <Grid size={{ md: 4, xs: 12 }}>
-          <Paper sx={{ height: '100%', p: { md: 4, xs: 3 } }}>
+          <Paper sx={{ height: '100%', p: { md: 4, xs: 2.25 } }}>
             <Stack spacing={2.5}>
               <Typography variant="h5">Responsável</Typography>
 
@@ -263,8 +275,8 @@ export function CollectionPointDetailsPage() {
               backgroundColor: 'rgba(255,255,255,0.12)',
               color: '#FFFDF8',
               position: 'absolute',
-              right: 16,
-              top: 16,
+              right: { sm: 16, xs: 10 },
+              top: { sm: 16, xs: 10 },
               zIndex: 1,
             }}
           >
@@ -277,7 +289,7 @@ export function CollectionPointDetailsPage() {
             src={bannerImageUrl}
             sx={{
               display: 'block',
-              maxHeight: '85vh',
+              maxHeight: { sm: '85vh', xs: '70vh' },
               objectFit: 'contain',
               width: '100%',
             }}

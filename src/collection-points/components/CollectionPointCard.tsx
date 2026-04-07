@@ -38,29 +38,45 @@ export function CollectionPointCard({
             component="img"
             height="220"
             image={imageUrl}
+            sx={{ height: { sm: 220, xs: 190 } }}
           />
           <CardContent
-            sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: { xs: 2, sm: 2.5 },
+              p: { xs: 2, sm: 3 },
+            }}
           >
-            <Stack direction="row" justifyContent="space-between" spacing={2}>
+            <Stack
+              direction={{ xs: 'column', sm: 'row' }}
+              justifyContent="space-between"
+              spacing={1.25}
+            >
               <Chip
                 label={collectionPoint.category}
+                size="small"
                 sx={{
                   backgroundColor: '#DFF3E8',
                   color: '#164436',
                   fontWeight: 700,
+                  maxWidth: 'fit-content',
                   textTransform: 'capitalize',
                 }}
               />
               <Chip
                 label={getCollectionPointStatusLabel(collectionPoint.status)}
+                size="small"
+                sx={{ maxWidth: 'fit-content' }}
                 variant="outlined"
               />
             </Stack>
 
             <Stack spacing={0.75}>
-              <Typography variant="h6">{collectionPoint.name}</Typography>
-              <Typography color="text.secondary">
+              <Typography sx={{ lineHeight: 1.2 }} variant="h6">
+                {collectionPoint.name}
+              </Typography>
+              <Typography color="text.secondary" variant="body2">
                 {collectionPoint.address}
               </Typography>
               <Stack
@@ -76,7 +92,11 @@ export function CollectionPointCard({
               </Stack>
             </Stack>
 
-            <Typography color="primary" fontWeight={700}>
+            <Typography
+              color="primary"
+              fontSize={{ xs: '0.925rem', sm: '1rem' }}
+              fontWeight={700}
+            >
               Ver detalhes
             </Typography>
           </CardContent>

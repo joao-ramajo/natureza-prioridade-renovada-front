@@ -36,19 +36,20 @@ export function AppLayout() {
           borderBottom: '1px solid rgba(22,68,54,0.08)',
         }}
       >
-        <Toolbar sx={{ py: 1.5 }}>
+        <Toolbar sx={{ px: { xs: 0.5, sm: 1 }, py: { xs: 1, sm: 1.5 } }}>
           <Container
             maxWidth="lg"
             sx={{
               alignItems: 'center',
               display: 'flex',
               justifyContent: 'space-between',
+              px: { xs: 1, sm: 2 },
             }}
           >
             <Stack
               component={Link}
               direction="row"
-              spacing={1.5}
+              spacing={{ xs: 1, sm: 1.5 }}
               sx={{
                 alignItems: 'center',
                 color: 'inherit',
@@ -56,24 +57,46 @@ export function AppLayout() {
               }}
               to="/"
             >
-              <ParkRoundedIcon color="primary" />
+              <ParkRoundedIcon color="primary" fontSize="medium" />
               <Box>
                 <Typography fontWeight={800}>NPR</Typography>
-                <Typography color="text.secondary" variant="caption">
+                <Typography
+                  color="text.secondary"
+                  sx={{ display: { xs: 'none', sm: 'block' } }}
+                  variant="caption"
+                >
                   Natureza Prioridade Renovada
                 </Typography>
               </Box>
             </Stack>
 
-            <Stack alignItems="center" direction="row" spacing={1.5}>
+            <Stack
+              alignItems="center"
+              direction="row"
+              spacing={{ xs: 1, sm: 1.5 }}
+            >
               <Button
                 color="primary"
                 component={Link}
-                startIcon={<AddCircleOutlineRoundedIcon />}
+                size="small"
+                startIcon={
+                  <AddCircleOutlineRoundedIcon
+                    sx={{ mr: { sm: 0, xs: -0.25 } }}
+                  />
+                }
+                sx={{
+                  minWidth: { xs: 'auto', sm: 0 },
+                  px: { xs: 1.25, sm: 2.25 },
+                }}
                 to="/collection-points/new"
                 variant="contained"
               >
-                Novo ponto
+                <Box
+                  component="span"
+                  sx={{ display: { xs: 'none', sm: 'inline' } }}
+                >
+                  Novo ponto
+                </Box>
               </Button>
 
               {isAuthenticated ? (
@@ -101,20 +124,40 @@ export function AppLayout() {
 
                   <Button
                     onClick={signOut}
+                    size="small"
                     startIcon={<LogoutRoundedIcon />}
+                    sx={{
+                      minWidth: { xs: 'auto', sm: 0 },
+                      px: { xs: 1, sm: 1.5 },
+                    }}
                     variant="text"
                   >
-                    Sair
+                    <Box
+                      component="span"
+                      sx={{ display: { xs: 'none', sm: 'inline' } }}
+                    >
+                      Sair
+                    </Box>
                   </Button>
                 </>
               ) : (
                 <Button
                   component={Link}
+                  size="small"
                   startIcon={<LoginRoundedIcon />}
+                  sx={{
+                    minWidth: { xs: 'auto', sm: 0 },
+                    px: { xs: 1, sm: 1.5 },
+                  }}
                   to="/login"
                   variant="text"
                 >
-                  Entrar
+                  <Box
+                    component="span"
+                    sx={{ display: { xs: 'none', sm: 'inline' } }}
+                  >
+                    Entrar
+                  </Box>
                 </Button>
               )}
             </Stack>
@@ -122,7 +165,10 @@ export function AppLayout() {
         </Toolbar>
       </AppBar>
 
-      <Container maxWidth="lg" sx={{ pb: 8, pt: { xs: 4, md: 7 } }}>
+      <Container
+        maxWidth="lg"
+        sx={{ pb: { xs: 5, md: 8 }, pt: { xs: 2.5, md: 7 } }}
+      >
         <Outlet />
       </Container>
     </Box>

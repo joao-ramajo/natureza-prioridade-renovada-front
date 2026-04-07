@@ -219,7 +219,7 @@ export function CollectionPointForm({
     <Paper
       component="form"
       onSubmit={handleSubmit}
-      sx={{ p: { md: 4, xs: 3 } }}
+      sx={{ p: { md: 4, xs: 2.25 } }}
     >
       <Stack spacing={3}>
         <Stack spacing={1}>
@@ -229,7 +229,7 @@ export function CollectionPointForm({
           </Typography>
         </Stack>
 
-        <Paper sx={{ p: { md: 3, xs: 2.5 } }} variant="outlined">
+        <Paper sx={{ p: { md: 3, xs: 2 } }} variant="outlined">
           <Stack spacing={3}>
             <Stack spacing={1}>
               <Typography variant="h6">Bloco principal</Typography>
@@ -267,7 +267,12 @@ export function CollectionPointForm({
             </TextField>
 
             <Stack spacing={1}>
-              <Button component="label" variant="outlined">
+              <Button
+                component="label"
+                fullWidth
+                sx={{ justifyContent: 'center' }}
+                variant="outlined"
+              >
                 {selectedImageName
                   ? 'Trocar imagem principal'
                   : 'Selecionar imagem principal'}
@@ -302,7 +307,7 @@ export function CollectionPointForm({
                     style={{
                       borderRadius: 12,
                       display: 'block',
-                      maxHeight: 240,
+                      maxHeight: 220,
                       maxWidth: '100%',
                       objectFit: 'cover',
                     }}
@@ -317,7 +322,7 @@ export function CollectionPointForm({
           </Stack>
         </Paper>
 
-        <Paper sx={{ p: { md: 3, xs: 2.5 } }} variant="outlined">
+        <Paper sx={{ p: { md: 3, xs: 2 } }} variant="outlined">
           <Stack spacing={3}>
             <Stack spacing={1}>
               <Typography variant="h6">Bloco de localização</Typography>
@@ -414,7 +419,13 @@ export function CollectionPointForm({
         </Paper>
 
         <Stack direction="row" justifyContent="flex-end">
-          <Button disabled={isSubmitting} type="submit" variant="contained">
+          <Button
+            disabled={isSubmitting}
+            fullWidth
+            sx={{ maxWidth: { md: 220, xs: '100%' } }}
+            type="submit"
+            variant="contained"
+          >
             {isSubmitting ? 'Salvando...' : 'Salvar ponto'}
           </Button>
         </Stack>

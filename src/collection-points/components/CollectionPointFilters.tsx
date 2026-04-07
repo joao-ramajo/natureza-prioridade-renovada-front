@@ -64,6 +64,8 @@ export function CollectionPointFilters({
           <Button
             onClick={onClearFilters}
             startIcon={<FilterAltOffRoundedIcon />}
+            size="small"
+            sx={{ alignSelf: { xs: 'stretch', md: 'auto' } }}
             variant="text"
           >
             Limpar filtros
@@ -85,6 +87,7 @@ export function CollectionPointFilters({
                 ),
               },
             }}
+            size="small"
             value={search}
           />
 
@@ -92,7 +95,8 @@ export function CollectionPointFilters({
             label="Cidade"
             onChange={(event) => onCityChange(event.target.value)}
             select
-            sx={{ minWidth: { md: 180 } }}
+            size="small"
+            sx={{ minWidth: { md: 180 }, width: { xs: '100%', md: 'auto' } }}
             value={city}
           >
             <MenuItem value="">Todas</MenuItem>
@@ -107,7 +111,8 @@ export function CollectionPointFilters({
             label="Estado"
             onChange={(event) => onStateChange(event.target.value)}
             select
-            sx={{ minWidth: { md: 140 } }}
+            size="small"
+            sx={{ minWidth: { md: 140 }, width: { xs: '100%', md: 'auto' } }}
             value={state}
           >
             <MenuItem value="">Todos</MenuItem>
@@ -122,7 +127,8 @@ export function CollectionPointFilters({
             label="Tipo de coleta"
             onChange={(event) => onCategoryChange(event.target.value)}
             select
-            sx={{ minWidth: { md: 200 } }}
+            size="small"
+            sx={{ minWidth: { md: 200 }, width: { xs: '100%', md: 'auto' } }}
             value={category}
           >
             <MenuItem value="">Todos</MenuItem>
