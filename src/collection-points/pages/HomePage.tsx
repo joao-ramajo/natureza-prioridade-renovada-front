@@ -1,12 +1,6 @@
-import {
-  Alert,
-  Box,
-  CircularProgress,
-  Grid,
-  Stack,
-  Typography,
-} from '@mui/material'
-import { useState } from 'react'
+import { Box, CircularProgress, Grid, Stack, Typography } from '@mui/material'
+import { useEffect, useState } from 'react'
+import { toast } from 'react-hot-toast'
 
 import { CollectionPointCard } from '@/collection-points/components/CollectionPointCard'
 import { CollectionPointFilters } from '@/collection-points/components/CollectionPointFilters'
@@ -20,6 +14,16 @@ export function HomePage() {
   const collectionPointsQuery = useCollectionPointsQuery({
     search: debouncedSearch,
   })
+
+  useEffect(() => {
+    if (!collectionPointsQuery.isError) {
+      return
+    }
+
+    toast.error(
+      'Nao foi possivel carregar os pontos de coleta. Configure VITE_API_BASE_URL e VITE_API_KEY.',
+    )
+  }, [collectionPointsQuery.isError])
 
   return (
     <Stack spacing={4}>
@@ -44,13 +48,6 @@ export function HomePage() {
         </Box>
       ) : null}
 
-      {collectionPointsQuery.isError ? (
-        <Alert severity="warning">
-          Nao foi possivel carregar os pontos de coleta. Configure
-          `VITE_API_BASE_URL` e `VITE_API_KEY` para integrar com a API.
-        </Alert>
-      ) : null}
-
       {!collectionPointsQuery.isLoading &&
       !collectionPointsQuery.isError &&
       collectionPointsQuery.data?.data.length ? (
@@ -64,11 +61,19 @@ export function HomePage() {
       ) : null}
 
       {!collectionPointsQuery.isLoading &&
-      !collectionPointsQuery.isError &&
-      !collectionPointsQuery.data?.data.length ? (
+      (!collectionPointsQuery.data?.data.length ||
+        collectionPointsQuery.isError) ? (
         <EmptyState
-          description="Assim que a API responder com dados, os cards aparecerao aqui."
-          title="Nenhum ponto encontrado"
+          description={
+            collectionPointsQuery.isError
+              ? 'Verifique a configuracao da API para carregar os pontos de coleta.'
+              : 'Assim que a API responder com dados, os cards aparecerao aqui.'
+          }
+          title={
+            collectionPointsQuery.isError
+              ? 'Nao foi possivel carregar os pontos'
+              : 'Nenhum ponto encontrado'
+          }
         />
       ) : null}
     </Stack>

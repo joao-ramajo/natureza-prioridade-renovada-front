@@ -22,5 +22,7 @@ export interface CreateCollectionPointPayload {
   category: string
   city: string
   name: string
+  principal_image: File | null
   state: string
+  zip_code: string
 }

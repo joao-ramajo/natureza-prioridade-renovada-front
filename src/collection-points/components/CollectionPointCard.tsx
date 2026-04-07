@@ -21,7 +21,7 @@ export function CollectionPointCard({
   collectionPoint,
 }: CollectionPointCardProps) {
   const imageUrl = collectionPoint.principal_image
-    ? `${env.bucketUrl}/640x360?text=${collectionPoint.principal_image}`
+    ? `${env.bucketUrl}/${collectionPoint.principal_image}`
     : `${env.bucketUrl}/640x360?text=Sem+Imagem`
 
   return (

@@ -449,4 +449,30 @@ Authorization: Bearer {access_token}
 * detalhe
 * criação
 
+
+# Erros
+
+
+## Erros de validação de formulário
+
+Utilizamos o contrato padrão do laravel para erros de validação de formulario
+
+Exemplo:
+
+{
+    "message": "Os dados enviados s\u00e3o inv\u00e1lidos.",
+    "errors": {
+        "state": [
+            "O campo estado deve ser 2 caracteres."
+        ],
+        "zip_code": [
+            "O campo zip code \u00e9 obrigat\u00f3rio."
+        ],
+        "principal_image": [
+            "O campo principal image \u00e9 obrigat\u00f3rio."
+        ]
+    }
+}
+
+
 ```

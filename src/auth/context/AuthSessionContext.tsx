@@ -5,6 +5,7 @@ import {
   useContext,
   useState,
 } from 'react'
+import { toast } from 'react-hot-toast'
 
 import {
   clearStoredSession,
@@ -31,12 +32,14 @@ export function AuthSessionProvider({ children }: PropsWithChildren) {
   function signIn(nextSession: AuthSession) {
     setStoredSession(nextSession)
     setSession(nextSession)
+    toast.success(`Bem-vindo, ${nextSession.user.name}.`)
   }
 
   function signOut() {
     clearStoredSession()
     setSession(null)
     queryClient.clear()
+    toast.success('Sessao encerrada com sucesso.')
   }
 
   return (

@@ -1,6 +1,5 @@
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded'
 import {
-  Alert,
   Box,
   Chip,
   CircularProgress,
@@ -8,13 +7,24 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
+import { useEffect } from 'react'
+import { toast } from 'react-hot-toast'
 import { useParams } from 'react-router-dom'
 
 import { useCollectionPointQuery } from '@/collection-points/hooks/useCollectionPointQuery'
+import { EmptyState } from '@/shared/components/EmptyState'
 
 export function CollectionPointDetailsPage() {
   const { collectionPointId = '' } = useParams()
   const collectionPointQuery = useCollectionPointQuery(collectionPointId)
+
+  useEffect(() => {
+    if (!collectionPointQuery.isError) {
+      return
+    }
+
+    toast.error('Nao foi possivel carregar os detalhes deste ponto de coleta.')
+  }, [collectionPointQuery.isError])
 
   if (collectionPointQuery.isLoading) {
     return (
@@ -26,9 +36,10 @@ export function CollectionPointDetailsPage() {
 
   if (collectionPointQuery.isError || !collectionPointQuery.data) {
     return (
-      <Alert severity="warning">
-        Nao foi possivel carregar os detalhes deste ponto de coleta.
-      </Alert>
+      <EmptyState
+        description="Tente novamente em instantes ou verifique a configuracao da API."
+        title="Detalhes indisponiveis"
+      />
     )
   }
 

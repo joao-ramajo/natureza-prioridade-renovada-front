@@ -1,29 +1,15 @@
 import LockOpenRoundedIcon from '@mui/icons-material/LockOpenRounded'
-import {
-  Alert,
-  Box,
-  Button,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material'
-import { isAxiosError } from 'axios'
-import { type FormEvent, useState } from 'react'
+import { Box, Button, Paper, Stack, TextField, Typography } from '@mui/material'
+import { type FormEvent, useEffect, useState } from 'react'
+import { toast } from 'react-hot-toast'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuthSession } from '@/auth/context/AuthSessionContext'
 import { useLoginMutation } from '@/auth/hooks/useLoginMutation'
-
-function getLoginErrorMessage(error: unknown) {
-  if (isAxiosError<{ message?: string }>(error)) {
-    return (
-      error.response?.data?.message ?? 'Nao foi possivel autenticar com a API.'
-    )
-  }
-
-  return 'Nao foi possivel autenticar com a API.'
-}
+import {
+  getFormErrorMessage,
+  getFormFieldError,
+} from '@/shared/lib/getFormError'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -34,6 +20,23 @@ export function LoginPage() {
   const [password, setPassword] = useState('')
 
   const redirectTo = location.state?.from?.pathname ?? '/'
+  const emailError = getFormFieldError(loginMutation.error, 'email')
+  const passwordError = getFormFieldError(loginMutation.error, 'password')
+  const formErrorMessage =
+    loginMutation.isError && !emailError && !passwordError
+      ? getFormErrorMessage(
+          loginMutation.error,
+          'Nao foi possivel autenticar com a API.',
+        )
+      : null
+
+  useEffect(() => {
+    if (!formErrorMessage) {
+      return
+    }
+
+    toast.error(formErrorMessage)
+  }, [formErrorMessage])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -88,14 +91,10 @@ export function LoginPage() {
             </Typography>
           </Stack>
 
-          {loginMutation.isError ? (
-            <Alert severity="error">
-              {getLoginErrorMessage(loginMutation.error)}
-            </Alert>
-          ) : null}
-
           <TextField
             autoComplete="email"
+            error={Boolean(emailError)}
+            helperText={emailError}
             label="Email"
             onChange={(event) => setEmail(event.target.value)}
             required
@@ -105,6 +104,8 @@ export function LoginPage() {
 
           <TextField
             autoComplete="current-password"
+            error={Boolean(passwordError)}
+            helperText={passwordError}
             label="Senha"
             onChange={(event) => setPassword(event.target.value)}
             required

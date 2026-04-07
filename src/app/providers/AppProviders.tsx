@@ -4,6 +4,7 @@ import type { PropsWithChildren } from 'react'
 
 import { theme } from '@/app/theme/theme'
 import { AuthSessionProvider } from '@/auth/context/AuthSessionContext'
+import { AppToaster } from '@/shared/components/AppToaster'
 import { queryClient } from '@/shared/lib/queryClient'
 
 export function AppProviders({ children }: PropsWithChildren) {
@@ -13,6 +14,7 @@ export function AppProviders({ children }: PropsWithChildren) {
       <QueryClientProvider client={queryClient}>
         <AuthSessionProvider>{children}</AuthSessionProvider>
       </QueryClientProvider>
+      <AppToaster />
     </ThemeProvider>
   )
 }
