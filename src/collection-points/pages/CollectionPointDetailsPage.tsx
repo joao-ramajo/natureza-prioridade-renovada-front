@@ -21,6 +21,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'react-hot-toast'
 import { useParams } from 'react-router-dom'
 
+import { getCollectionPointStatusLabel } from '@/collection-points/constants/status'
 import { useCollectionPointQuery } from '@/collection-points/hooks/useCollectionPointQuery'
 import { EmptyState } from '@/shared/components/EmptyState'
 import { env } from '@/shared/config/env'
@@ -121,12 +122,13 @@ export function CollectionPointDetailsPage() {
               <Chip
                 label={collectionPoint.category}
                 sx={{
-                  backgroundColor: 'rgba(255,253,248,0.18)',
-                  color: 'inherit',
+                  backgroundColor: 'rgba(162, 226, 189, 0.88)',
+                  color: '#103227',
+                  fontWeight: 700,
                 }}
               />
               <Chip
-                label={collectionPoint.status}
+                label={getCollectionPointStatusLabel(collectionPoint.status)}
                 sx={{
                   backgroundColor: 'rgba(255,253,248,0.12)',
                   color: 'inherit',

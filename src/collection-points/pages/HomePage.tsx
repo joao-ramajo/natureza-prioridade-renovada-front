@@ -1,5 +1,5 @@
 import { Box, CircularProgress, Grid, Stack, Typography } from '@mui/material'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'react-hot-toast'
 
 import { CollectionPointCard } from '@/collection-points/components/CollectionPointCard'
@@ -10,7 +10,10 @@ import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue'
 
 export function HomePage() {
   const [search, setSearch] = useState('')
-  const debouncedSearch = useDebouncedValue(search, 900)
+  const [city, setCity] = useState('')
+  const [state, setState] = useState('')
+  const [category, setCategory] = useState('')
+  const debouncedSearch = useDebouncedValue(search, 300)
   const collectionPointsQuery = useCollectionPointsQuery({
     search: debouncedSearch,
   })
@@ -24,6 +27,64 @@ export function HomePage() {
       'Nao foi possivel carregar os pontos de coleta. Configure VITE_API_BASE_URL e VITE_API_KEY.',
     )
   }, [collectionPointsQuery.isError])
+
+  const collectionPoints = collectionPointsQuery.data?.data ?? []
+
+  const availableCities = useMemo(
+    () =>
+      [...new Set(collectionPoints.map((item) => item.city.trim()))]
+        .filter(Boolean)
+        .sort((firstCity, secondCity) => firstCity.localeCompare(secondCity)),
+    [collectionPoints],
+  )
+  const availableStates = useMemo(
+    () =>
+      [
+        ...new Set(
+          collectionPoints.map((item) => item.state.trim().toUpperCase()),
+        ),
+      ]
+        .filter(Boolean)
+        .sort((firstState, secondState) =>
+          firstState.localeCompare(secondState),
+        ),
+    [collectionPoints],
+  )
+  const availableCategories = useMemo(
+    () =>
+      [...new Set(collectionPoints.map((item) => item.category.trim()))]
+        .filter(Boolean)
+        .sort((firstCategory, secondCategory) =>
+          firstCategory.localeCompare(secondCategory),
+        ),
+    [collectionPoints],
+  )
+
+  const filteredCollectionPoints = useMemo(
+    () =>
+      collectionPoints.filter((collectionPoint) => {
+        const matchesCity = city
+          ? collectionPoint.city.trim().toLowerCase() === city.toLowerCase()
+          : true
+        const matchesState = state
+          ? collectionPoint.state.trim().toUpperCase() === state.toUpperCase()
+          : true
+        const matchesCategory = category
+          ? collectionPoint.category.trim().toLowerCase() ===
+            category.toLowerCase()
+          : true
+
+        return matchesCity && matchesState && matchesCategory
+      }),
+    [category, city, collectionPoints, state],
+  )
+
+  function handleClearFilters() {
+    setSearch('')
+    setCity('')
+    setState('')
+    setCategory('')
+  }
 
   return (
     <Stack spacing={4}>
@@ -40,7 +101,21 @@ export function HomePage() {
         </Typography>
       </Stack>
 
-      <CollectionPointFilters onSearchChange={setSearch} search={search} />
+      <CollectionPointFilters
+        availableCategories={availableCategories}
+        availableCities={availableCities}
+        availableStates={availableStates}
+        category={category}
+        city={city}
+        onCategoryChange={setCategory}
+        onCityChange={setCity}
+        onClearFilters={handleClearFilters}
+        onSearchChange={setSearch}
+        onStateChange={setState}
+        resultCount={filteredCollectionPoints.length}
+        search={search}
+        state={state}
+      />
 
       {collectionPointsQuery.isLoading ? (
         <Box sx={{ display: 'grid', placeItems: 'center', py: 8 }}>
@@ -50,9 +125,9 @@ export function HomePage() {
 
       {!collectionPointsQuery.isLoading &&
       !collectionPointsQuery.isError &&
-      collectionPointsQuery.data?.data.length ? (
+      filteredCollectionPoints.length ? (
         <Grid container spacing={3}>
-          {collectionPointsQuery.data.data.map((collectionPoint) => (
+          {filteredCollectionPoints.map((collectionPoint) => (
             <Grid key={collectionPoint.id} size={{ md: 4, xs: 12 }}>
               <CollectionPointCard collectionPoint={collectionPoint} />
             </Grid>
@@ -61,13 +136,12 @@ export function HomePage() {
       ) : null}
 
       {!collectionPointsQuery.isLoading &&
-      (!collectionPointsQuery.data?.data.length ||
-        collectionPointsQuery.isError) ? (
+      (!filteredCollectionPoints.length || collectionPointsQuery.isError) ? (
         <EmptyState
           description={
             collectionPointsQuery.isError
               ? 'Verifique a configuracao da API para carregar os pontos de coleta.'
-              : 'Assim que a API responder com dados, os cards aparecerao aqui.'
+              : 'Tente ajustar cidade, estado, tipo de coleta ou termo de busca.'
           }
           title={
             collectionPointsQuery.isError
