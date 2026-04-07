@@ -3,13 +3,16 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import type { PropsWithChildren } from 'react'
 
 import { theme } from '@/app/theme/theme'
+import { AuthSessionProvider } from '@/auth/context/AuthSessionContext'
 import { queryClient } from '@/shared/lib/queryClient'
 
 export function AppProviders({ children }: PropsWithChildren) {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthSessionProvider>{children}</AuthSessionProvider>
+      </QueryClientProvider>
     </ThemeProvider>
   )
 }
